@@ -14,11 +14,10 @@ cd() {
     return 1
   fi
 
-  printf "Directory '%s' does not exist. Create it? [y/N] " "$1"
+  printf "Directory '%s' does not exist. Create it? [Y/n] " "$1"
   read -r reply
-  if [ "$reply" = "y" ] || [ "$reply" = "Y" ] || [ "$reply" = "yes" ]; then
-    mkdir -p "$1" && builtin cd "$1"
-  else
+  if [ "$reply" = "n" ] || [ "$reply" = "N" ] || [ "$reply" = "no" ]; then
     return 1
   fi
+  mkdir -p "$1" && builtin cd "$1"
 }
